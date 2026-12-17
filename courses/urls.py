@@ -1,0 +1,43 @@
+from django.urls import path
+from .views import *
+urlpatterns=[
+    path('courses/',CourseListAPIView.as_view(),name='course-list'),
+    path('courses/<int:pk>/',CourseDetailAPIView.as_view(),name='course-details'),
+    path('courses/<int:pk>/enroll/',CourseEnrollmentAPIView.as_view(),name='course-enroll'),
+    path(
+    'lessons/<int:lesson_id>/complete/',
+    LessonCompletionAPIView.as_view(),
+    name='lesson-complete'
+),
+path(
+    'enrollments/<int:pk>/progress/',
+    EnrollmentProgressAPIView.as_view(),
+    name='enrollment-progress'
+),
+path(
+    'certificates/<uuid:reference>/',
+    CertificateDetailAPIView.as_view(),
+    name='certificate-detail'
+),
+path(
+    'instructor/courses/',
+    InstructorCourseCreateAPIView.as_view(),
+    name='instructor-course-create'
+),
+path(
+    'instructor/courses/<int:pk>/',
+    InstructorCourseManageAPIView.as_view(),
+    name='instructor-course-manage'
+),
+path(
+    'instructor/lessons/',
+    InstructorLessonCreateAPIView.as_view(),
+    name='instructor-lesson-create'
+),
+path(
+    'instructor/lessons/<int:pk>/',
+    InstructorLessonManageAPIView.as_view(),
+    name='instructor-lesson-manage'
+),
+
+]
